@@ -6,7 +6,7 @@
 
 **Portfolio slice of an EECE Speech Processing course project.** I was **Student 2**, responsible for **Steps 5–6**: signal-quality estimation, two Arabic ASR engines, text normalization, and the agreement rule that decides whether a clip is accepted, needs a human, or is difficult.
 
-![Pipeline UI, spectrogram and corpus statistics](assets/demo.gif)
+![Highlights from the submitted G6 demo video](assets/demo.gif)
 
 ---
 
