@@ -1,0 +1,6 @@
+# Minimal dependencies for the unit/integration suite.
+# The full runtime stack (ASR, UI, GPU) lives in requirements.txt.
+numpy>=1.26,<3
+pandas>=2.2,<4
+soundfile>=0.12
+jiwer>=3.0.4
