@@ -1,0 +1,61 @@
+# =====================================================================
+# Labelled Arabic Speech Corpus — Python dependencies
+# =====================================================================
+# IMPORTANT: PyTorch is intentionally NOT listed here.
+# Install the CUDA-enabled wheel that matches your GPU/driver FIRST, then
+# install this file (see README.md sections 1.4 / 1.8):
+#
+#   pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu126
+#   (torch >= 2.7 is required by transformers 5.x / Cohere ASR)
+#   pip install -r requirements.txt
+#
+# Installing this file first would make pip pull the CPU-only torch wheel
+# from PyPI, which disables GPU acceleration for MMS and PANNs.
+#
+# The version ranges below were validated on Windows with a GTX 1650 (4 GB)
+# and must stay pinned: see docs/student2_snr_asr.md section 7 (field fixes).
+# =====================================================================
+
+# --- Steps 1–4: ingestion, audio, classification, segmentation ---------
+yt-dlp>=2024.1.0
+numpy>=1.26,<3
+scipy>=1.11
+pandas>=2.2,<4
+soundfile>=0.12
+librosa>=0.10.1,<2
+matplotlib>=3.8
+scikit-learn>=1.3
+# PANNs region classifier (Step 3) + its PyTorch STFT front-end
+panns-inference>=0.1.1
+torchlibrosa>=0.1.0
+# Silero VAD (Step 4)
+silero-vad>=5.1
+
+# --- Steps 5–6: SNR comparison + dual ASR (Student 2) ------------------
+# jiwer          -> WER/CER between the two normalized transcripts
+# faster-whisper -> Whisper large-v3 back-end (CTranslate2; does not need torch)
+# av             -> must stay <16 or faster-whisper fails with
+#                   "open() got an unexpected keyword argument 'metadata_errors'"
+# transformers   -> engine B: Cohere Arabic INT8 (cohere_asr architecture;
+#                   needs transformers 5.10+; 5.8.1 has known CVEs)
+# bitsandbytes   -> LLM.int8() weights for the Cohere checkpoint (CUDA only)
+# accelerate     -> device_map="auto" / low_cpu_mem_usage=True
+# tokenizers/hub -> pins compatible with transformers 5.10 (Windows-safe set)
+# validated on Windows/GTX 1650: transformers 5.10.4, accelerate 1.16.0,
+# bitsandbytes 0.50.2, torch 2.14.1+cu126 (torch >= 2.7)
+jiwer>=3.0.4
+faster-whisper>=1.0.3
+av>=13.0,<16.0
+transformers>=5.10,<5.11
+accelerate>=1.1
+bitsandbytes>=0.45,<0.51
+huggingface-hub>=1.5,<2.0
+tokenizers>=0.22,<0.23.1
+
+# --- CUDA 12 runtime DLLs for CTranslate2 / faster-whisper -------------
+# Windows needs cublas64_12.dll / cudnn64_9.dll at runtime; torch bundles
+# them but CTranslate2 cannot always find them without these packages.
+# src/utils/device.py adds their bin folders to PATH automatically.
+nvidia-cublas-cu12
+nvidia-cudnn-cu12
+streamlit>=1.35

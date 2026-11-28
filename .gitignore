@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Environment variables
+.env
+
+# Audio and video files
+*.wav
+*.mp3
+*.mp4
+*.flac
+
+# Model files
+*.pt
+*.pth
+*.bin
+
+# Generated data
+data/raw/*
+data/processed/*
+data/segments/*
+
+# Generated corpus artifacts (Steps 5-8 outputs)
+results/**/*.csv
+results/**/*.json
+results/**/*.txt
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+venv312/
+python_runtime/
+
+# Generated submission exports (run tools/export_code_as_txt.py)
+submission/code_txt/
